@@ -1,0 +1,504 @@
+===============================================================================
+           LIBRARY MANAGEMENT SYSTEM - DATABASE DOCUMENTATION
+===============================================================================
+
+TABLE OF CONTENTS
+-----------------
+1.  DATABASE OVERVIEW
+2.  SERVER & CONNECTION
+3.  TABLE DEFINITIONS
+4.  RELATIONSHIP DIAGRAM
+5.  INDEXES
+6.  TRIGGERS
+7.  SEED DATA SUMMARY
+8.  STORED PROCEDURES & FUNCTIONS
+
+
+===============================================================================
+1. DATABASE OVERVIEW
+===============================================================================
+
+Database Name:  LibaryDB
+DBMS:           Microsoft SQL Server 2022 (or SQL Server Express)
+Normalization:  3rd Normal Form (3NF)
+Tables:         15
+Views:          0 (all queries are inline in C# code)
+Stored Procs:   0 (all SQL is embedded in application code)
+Triggers:       15 (1 INSTEAD OF INSERT + 14 AFTER UPDATE for UpdatedDate)
+Indexes:        20+ (covering FK columns, search columns, filtered indexes)
+
+The database stores the complete lifecycle of library operations:
+  - Reference data: Users, Faculties, Batches, Students, Categories,
+    Authors, Publishers
+  - Library assets: Books, BookCopies
+  - Transactions: IssueTransactions, ReturnTransactions, FinePayments,
+    Reservations
+  - Configuration: LibrarySettings
+  - Auditing: AuditLogs
+
+
+===============================================================================
+2. SERVER & CONNECTION
+===============================================================================
+
+The connection string is defined in DatabaseHelper.cs:
+
+  Data Source=LAPTOP-LORB2OCR\SQLEXPRESS;
+  Initial Catalog=LibaryDB;
+  Integrated Security=True;
+  Encrypt=False
+
+Key details:
+  - Server: LAPTOP-LORB2OCR\SQLEXPRESS (SQL Server Express instance)
+  - Database: LibaryDB
+  - Authentication: Windows Integrated (no username/password in code)
+  - Encryption: Disabled (local development only)
+  - All queries use parameterized SQL via SqlCommand.Parameters.AddWithValue()
+    to prevent SQL injection.
+
+Every form opens a new SqlConnection, executes its query, and disposes it
+within a using block. ADO.NET's built-in connection pooling handles reuse
+transparently.
+
+
+===============================================================================
+3. TABLE DEFINITIONS
+===============================================================================
+
+3a. Users
+---------
+  Purpose: System users who can log in (librarians, admins, staff).
+
+  Column            Type            Null  Default        PK/FK/UK/CK
+  ---------------   --------------  ----  -------------  ---------------
+  UserId            INT IDENTITY    NOT   AUTO            PK
+  Username          NVARCHAR(50)    NOT                   UK
+  PasswordHash      NVARCHAR(256)   NOT
+  FullName          NVARCHAR(100)   NOT
+  Email             NVARCHAR(100)   NULL
+  Phone             NVARCHAR(20)    NULL
+  Role              NVARCHAR(20)    NOT   N'Librarian'    CK (Admin/Librarian/Staff)
+  IsActive          BIT             NOT   1
+  CreatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+  UpdatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+
+  Special: INSTEAD OF INSERT trigger blocks new user creation
+           except for username 'admin'.
+
+3b. Faculties
+-------------
+  Purpose: Academic faculties/departments (e.g., Engineering, Science).
+
+  Column            Type            Null  Default        PK/FK/UK/CK
+  ---------------   --------------  ----  -------------  ---------------
+  FacultyId         INT IDENTITY    NOT   AUTO            PK
+  FacultyCode       NVARCHAR(20)    NOT                   UK
+  FacultyName       NVARCHAR(100)   NOT
+  Description       NVARCHAR(500)   NULL
+  CreatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+  UpdatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+
+3c. Batches
+-----------
+  Purpose: Batches/semesters under each faculty.
+
+  Column            Type            Null  Default        PK/FK/UK/CK
+  ---------------   --------------  ----  -------------  ---------------
+  BatchId           INT IDENTITY    NOT   AUTO            PK
+  BatchCode         NVARCHAR(20)    NOT                   UK
+  BatchName         NVARCHAR(100)   NOT
+  FacultyId         INT             NOT                   FK -> Faculties
+  StartYear         INT             NULL
+  EndYear           INT             NULL
+  CreatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+  UpdatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+
+3d. Students
+------------
+  Purpose: Student records (library members).
+
+  Column            Type            Null  Default        PK/FK/UK/CK
+  ---------------   --------------  ----  -------------  ---------------
+  StudentId         INT IDENTITY    NOT   AUTO            PK
+  StudentCode       NVARCHAR(20)    NOT                   UK
+  RollNumber        NVARCHAR(20)    NOT
+  FirstName         NVARCHAR(50)    NOT
+  LastName          NVARCHAR(50)    NOT
+  Email             NVARCHAR(100)   NULL
+  Phone             NVARCHAR(20)    NULL
+  FacultyId         INT             NOT                   FK -> Faculties
+  BatchId           INT             NOT                   FK -> Batches
+  IsActive          BIT             NOT   1
+  CreatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+  UpdatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+
+3e. Categories
+--------------
+  Purpose: Book categories (e.g., Fiction, Science, Reference).
+
+  Column            Type            Null  Default        PK/FK/UK/CK
+  ---------------   --------------  ----  -------------  ---------------
+  CategoryId        INT IDENTITY    NOT   AUTO            PK
+  CategoryCode      NVARCHAR(20)    NOT                   UK
+  CategoryName      NVARCHAR(100)   NOT
+  Description       NVARCHAR(500)   NULL
+  CreatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+  UpdatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+
+3f. Authors
+-----------
+  Purpose: Book authors.
+
+  Column            Type            Null  Default        PK/FK/UK/CK
+  ---------------   --------------  ----  -------------  ---------------
+  AuthorId          INT IDENTITY    NOT   AUTO            PK
+  AuthorCode        NVARCHAR(20)    NOT                   UK
+  FirstName         NVARCHAR(50)    NOT
+  LastName          NVARCHAR(50)    NOT
+  Biography         NVARCHAR(MAX)   NULL
+  CreatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+  UpdatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+
+3g. Publishers
+--------------
+  Purpose: Book publishers.
+
+  Column            Type            Null  Default        PK/FK/UK/CK
+  ---------------   --------------  ----  -------------  ---------------
+  PublisherId       INT IDENTITY    NOT   AUTO            PK
+  PublisherCode     NVARCHAR(20)    NOT                   UK
+  PublisherName     NVARCHAR(100)   NOT
+  Address           NVARCHAR(500)   NULL
+  Phone             NVARCHAR(20)    NULL
+  Email             NVARCHAR(100)   NULL
+  CreatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+  UpdatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+
+3h. Books
+---------
+  Purpose: Master book catalog (book titles).
+
+  Column            Type            Null  Default        PK/FK/UK/CK
+  ---------------   --------------  ----  -------------  ---------------
+  BookId            INT IDENTITY    NOT   AUTO            PK
+  BookCode          NVARCHAR(20)    NOT                   UK
+  Title             NVARCHAR(500)   NOT
+  ISBN              NVARCHAR(20)    NULL
+  Edition           NVARCHAR(50)    NULL
+  PublicationYear   INT             NULL
+  CategoryId        INT             NOT                   FK -> Categories
+  AuthorId          INT             NOT                   FK -> Authors
+  PublisherId       INT             NOT                   FK -> Publishers
+  PageCount         INT             NULL
+  Description       NVARCHAR(MAX)   NULL
+  CreatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+  UpdatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+
+3i. BookCopies
+--------------
+  Purpose: Individual physical copies of books.
+
+  Column            Type            Null  Default          PK/FK/UK/CK
+  ---------------   --------------  ----  ---------------  ---------------
+  CopyId            INT IDENTITY    NOT   AUTO              PK
+  BookId            INT             NOT                     FK -> Books
+  AccessionNumber   NVARCHAR(50)    NOT                     UK
+  Barcode           NVARCHAR(50)    NOT                     UK
+  ShelfLocation     NVARCHAR(50)    NULL
+  Status            NVARCHAR(20)    NOT   N'Available'      CK (Available/Issued/Damaged/Lost/WeededOut)
+  PurchaseDate      DATE            NULL
+  Price             DECIMAL(10,2)   NULL
+  CreatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+  UpdatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+
+3j. IssueTransactions
+---------------------
+  Purpose: Records when books are issued to students.
+
+  Column            Type            Null  Default          PK/FK/UK/CK
+  ---------------   --------------  ----  ---------------  ---------------
+  IssueId           INT IDENTITY    NOT   AUTO              PK
+  IssueNumber       NVARCHAR(50)    NOT                     UK
+  StudentId         INT             NOT                     FK -> Students
+  CopyId            INT             NOT                     FK -> BookCopies
+  IssueDate         DATETIME2       NOT   SYSUTCDATETIME()
+  DueDate           DATETIME2       NOT
+  IssuedByUserId    INT             NOT                     FK -> Users
+  Status            NVARCHAR(20)    NOT   N'Issued'         CK (Issued/Returned/Overdue)
+  Remarks           NVARCHAR(500)   NULL
+  CreatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+  UpdatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+
+3k. ReturnTransactions
+----------------------
+  Purpose: Records when books are returned.
+
+  Column            Type            Null  Default          PK/FK/UK/CK
+  ---------------   --------------  ----  ---------------  ---------------
+  ReturnId          INT IDENTITY    NOT   AUTO              PK
+  IssueId           INT             NOT                     FK -> IssueTransactions
+  ReturnDate        DATETIME2       NOT   SYSUTCDATETIME()
+  ReceivedByUserId  INT             NOT                     FK -> Users
+  FineAmount        DECIMAL(10,2)   NOT   0
+  FinePaid          BIT             NOT   0
+  Remarks           NVARCHAR(500)   NULL
+  CreatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+  UpdatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+
+3l. FinePayments
+----------------
+  Purpose: Records fine payments for late/damaged returns.
+
+  Column            Type            Null  Default          PK/FK/UK/CK
+  ---------------   --------------  ----  ---------------  ---------------
+  FineId            INT IDENTITY    NOT   AUTO              PK
+  ReturnId          INT             NOT                     FK -> ReturnTransactions
+  Amount            DECIMAL(10,2)   NOT
+  PaymentDate       DATETIME2       NOT   SYSUTCDATETIME()
+  PaymentMode       NVARCHAR(20)    NOT   N'Cash'           CK (Cash/Card/Online/UPI)
+  ReceivedByUserId  INT             NOT                     FK -> Users
+  Remarks           NVARCHAR(500)   NULL
+  CreatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+  UpdatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+
+3m. Reservations
+----------------
+  Purpose: Book reservations made by students.
+
+  Column            Type            Null  Default          PK/FK/UK/CK
+  ---------------   --------------  ----  ---------------  ---------------
+  ReservationId     INT IDENTITY    NOT   AUTO              PK
+  StudentId         INT             NOT                     FK -> Students
+  BookId            INT             NOT                     FK -> Books
+  ReservationDate   DATETIME2       NOT   SYSUTCDATETIME()
+  Status            NVARCHAR(20)    NOT   N'Active'         CK (Active/Fulfilled/Cancelled/Expired)
+  ExpiryDate        DATETIME2       NULL
+  Notes             NVARCHAR(500)   NULL
+  CreatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+  UpdatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+
+3n. LibrarySettings
+-------------------
+  Purpose: Key-value store for library configuration parameters.
+
+  Column            Type            Null  Default          PK/FK/UK/CK
+  ---------------   --------------  ----  ---------------  ---------------
+  SettingId         INT IDENTITY    NOT   AUTO              PK
+  SettingKey        NVARCHAR(100)   NOT                     UK
+  SettingValue      NVARCHAR(500)   NOT
+  Description       NVARCHAR(500)   NULL
+  CreatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+  UpdatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+
+3o. AuditLogs
+-------------
+  Purpose: System audit trail for tracking changes.
+
+  Column            Type            Null  Default          PK/FK/UK/CK
+  ---------------   --------------  ----  ---------------  ---------------
+  LogId             BIGINT IDENTITY NOT   AUTO              PK
+  UserId            INT             NULL                    FK -> Users
+  Action            NVARCHAR(100)   NOT
+  EntityType        NVARCHAR(50)    NULL
+  EntityId          INT             NULL
+  OldValues         NVARCHAR(MAX)   NULL
+  NewValues         NVARCHAR(MAX)   NULL
+  IpAddress         NVARCHAR(50)    NULL
+  Timestamp         DATETIME2       NOT   SYSUTCDATETIME()
+  CreatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+  UpdatedDate       DATETIME2       NOT   SYSUTCDATETIME()
+
+
+===============================================================================
+4. RELATIONSHIP DIAGRAM
+===============================================================================
+
+The database has the following foreign key relationships:
+
+  Faculties (1) ---< Batches (N)
+  Faculties (1) ---< Students (N)
+  Batches    (1) ---< Students (N)
+
+  Categories (1) ---< Books (N)
+  Authors    (1) ---< Books (N)
+  Publishers (1) ---< Books (N)
+
+  Books      (1) ---< BookCopies (N)
+
+  Students   (1) ---< IssueTransactions (N)
+  BookCopies (1) ---< IssueTransactions (N)
+  Users      (1) ---< IssueTransactions (N)
+
+  IssueTransactions (1) ---< ReturnTransactions (N)
+  Users            (1) ---< ReturnTransactions (N)
+
+  ReturnTransactions (1) ---< FinePayments (N)
+  Users             (1) ---< FinePayments (N)
+
+  Students (1) ---< Reservations (N)
+  Books    (1) ---< Reservations (N)
+
+  Users    (1) ---< AuditLogs (N)
+
+Key transaction flow:
+  Users -> IssueTransactions -> ReturnTransactions -> FinePayments
+                                      |
+                                      v
+                              BookCopies (Status update)
+
+When a book is issued:
+  1. INSERT into IssueTransactions
+  2. UPDATE BookCopies SET Status = 'Issued'
+
+When a book is returned:
+  1. INSERT into ReturnTransactions
+  2. UPDATE IssueTransactions SET Status = 'Returned'
+  3. UPDATE BookCopies SET Status = 'Available'
+
+
+===============================================================================
+5. INDEXES
+===============================================================================
+
+Users:
+  IX_Users_IsActive ON (IsActive) INCLUDE (FullName, Role)
+
+Batches:
+  IX_Batches_FacultyId ON (FacultyId)
+
+Students:
+  IX_Students_FacultyId ON (FacultyId)
+  IX_Students_BatchId ON (BatchId)
+  IX_Students_RollNumber ON (RollNumber)
+  IX_Students_IsActive ON (IsActive) INCLUDE (FirstName, LastName, StudentCode)
+
+Authors:
+  IX_Authors_FullName ON (LastName, FirstName)
+
+Books:
+  IX_Books_CategoryId ON (CategoryId)
+  IX_Books_AuthorId ON (AuthorId)
+  IX_Books_PublisherId ON (PublisherId)
+  IX_Books_ISBN ON (ISBN) WHERE ISBN IS NOT NULL        -- Filtered index
+  IX_Books_Title ON (Title)
+
+BookCopies:
+  IX_BookCopies_BookId ON (BookId)
+  IX_BookCopies_Status ON (Status) INCLUDE (BookId)     -- Covers lookup queries
+
+IssueTransactions:
+  IX_IssueTransactions_StudentId ON (StudentId)
+  IX_IssueTransactions_CopyId ON (CopyId)
+  IX_IssueTransactions_Status ON (Status) INCLUDE (IssueNumber, StudentId, DueDate)
+  IX_IssueTransactions_DueDate ON (DueDate) WHERE Status IN ('Issued','Overdue') -- Filtered
+
+ReturnTransactions:
+  IX_ReturnTransactions_IssueId ON (IssueId)
+  IX_ReturnTransactions_ReturnDate ON (ReturnDate)
+
+FinePayments:
+  IX_FinePayments_ReturnId ON (ReturnId)
+  IX_FinePayments_PaymentDate ON (PaymentDate)
+
+Reservations:
+  IX_Reservations_StudentId ON (StudentId)
+  IX_Reservations_BookId ON (BookId)
+  IX_Reservations_Status ON (Status) INCLUDE (StudentId, BookId)
+
+AuditLogs:
+  IX_AuditLogs_UserId ON (UserId)
+  IX_AuditLogs_Timestamp ON (Timestamp DESC)
+  IX_AuditLogs_EntityType_EntityId ON (EntityType, EntityId)
+
+Total: 24 indexes covering FK columns, search fields, and filtered conditions
+for common queries.
+
+
+===============================================================================
+6. TRIGGERS
+===============================================================================
+
+6a. INSTEAD OF INSERT: TR_Users_PreventInsert
+---------------------------------------------
+  Table: Users
+  Purpose: Blocks creation of new user accounts through the application.
+           Only the 'admin' user can be inserted (typically pre-seeded).
+
+  Logic:
+    IF EXISTS (SELECT 1 FROM inserted WHERE Username = 'admin')
+        INSERT: allow the insert
+    ELSE
+        RAISERROR: block with message "New users cannot be added"
+
+  Why: Security measure - new users can only be created by a database
+       administrator, not through the application interface. This is why
+       UsersForm has no Add button and only allows editing existing users.
+
+6b. AFTER UPDATE Triggers: TR_*_UpdatedDate (14 triggers)
+----------------------------------------------------------
+  One trigger per table to auto-update UpdatedDate on row modification.
+
+  Pattern (same for all 14 tables):
+    CREATE TRIGGER TR_<TableName>_UpdatedDate
+    ON <TableName> AFTER UPDATE AS
+    BEGIN
+        SET NOCOUNT ON;
+        UPDATE <TableName> SET UpdatedDate = SYSUTCDATETIME()
+        FROM <TableName> T INNER JOIN inserted I ON T.<PK> = I.<PK>;
+    END
+
+  Tables covered: Users, Faculties, Batches, Students, Categories, Authors,
+                  Publishers, Books, BookCopies, IssueTransactions,
+                  ReturnTransactions, FinePayments, Reservations, LibrarySettings.
+
+  Note: AuditLogs also has an UpdatedDate column but no trigger (not needed
+        since logs are append-only with no UPDATE operations).
+
+
+===============================================================================
+7. SEED DATA SUMMARY
+===============================================================================
+
+The SeedData.sql script populates all tables with sample data:
+
+  Table             Records   Notes
+  ---------------   -------   ---------------------------------
+  Users             1         admin (password: admin123)
+  Faculties         5         Engineering, Science, Commerce, Arts, Medical
+  Batches           6         B.Tech 2024, B.Tech 2023, B.Sc 2024, etc.
+  Students          8         With varied faculties and batches
+  Categories        8         CS, Mathematics, Physics, Chemistry, etc.
+  Authors           8         Lafore, Tanenbaum, Schildt, Hawking, etc.
+  Publishers        8         Pearson, McGraw Hill, O'Reilly, etc.
+  Books             10        Mix of CS, science, fiction, finance
+  BookCopies        16        With statuses: 8 Available, 3 Issued, 1 Damaged, etc.
+  IssueTransactions 6         4 Issued, 2 Returned
+  ReturnTransactions 2        1 with fine, 1 without
+  FinePayments      1         Rs.150 fine (Cash, damage)
+  Reservations      4         2 Active, 1 Fulfilled, 1 Expired
+  LibrarySettings   7         LibraryName, MaxBooksPerStudent, FinePerDay, etc.
+
+Default login: Username = "admin", Password = "admin123"
+
+
+===============================================================================
+8. STORED PROCEDURES & FUNCTIONS
+===============================================================================
+
+The application does NOT use any stored procedures or user-defined functions.
+All SQL queries are written inline in the C# code-behind files using ADO.NET
+SqlCommand objects with parameterized queries.
+
+Reasons:
+  1. The project is a student-level WinForms application where inline SQL
+     with parameterization is standard practice.
+  2. Each form has its own specific SELECT/INSERT/UPDATE/DELETE patterns
+     that don't benefit from the reuse a stored procedure would provide.
+  3. Parameterized inline queries are equally safe from SQL injection as
+     stored procedures when parameters are used correctly (which they are
+     in every query).
+
+
+===============================================================================
+                     END OF DATABASE DOCUMENTATION
+===============================================================================

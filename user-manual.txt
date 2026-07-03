@@ -1,0 +1,488 @@
+================================================================================
+            LIBRARY MANAGEMENT SYSTEM — USER MANUAL
+================================================================================
+
+TABLE OF CONTENTS
+-----------------
+1.  LOGGING IN
+2.  DASHBOARD OVERVIEW
+3.  SIDEBAR NAVIGATION
+4.  COMMON OPERATIONS (Add, Edit, Save, Delete, Cancel, Search)
+5.  FACULTIES MANAGEMENT
+6.  BATCHES MANAGEMENT
+7.  STUDENTS MANAGEMENT
+8.  CATEGORIES MANAGEMENT
+9.  AUTHORS MANAGEMENT
+10. PUBLISHERS MANAGEMENT
+11. BOOKS MANAGEMENT
+12. BOOK COPIES MANAGEMENT
+13. USERS MANAGEMENT
+14. ISSUE BOOK (Transactions)
+15. RETURN BOOK (Transactions)
+16. RESERVATIONS
+17. FREQUENTLY ASKED QUESTIONS
+
+
+================================================================================
+1. LOGGING IN
+================================================================================
+
+When you start the application, the Login screen appears.
+
+  1. Enter your Username (provided by your system administrator).
+  2. Enter your Password.
+  3. Check "Show Password" if you want to see what you are typing.
+  4. Click LOGIN (or press Enter).
+
+  Login succeeds → Dashboard opens.
+  Login fails     → Error message shown in red below the password field.
+                    Check caps lock and try again.
+
+Note: Only active user accounts can log in. If your account is disabled,
+      contact the administrator.
+
+
+================================================================================
+2. DASHBOARD OVERVIEW
+================================================================================
+
+After login, the Dashboard displays four summary cards at the top:
+
+  +------------------+------------------+------------------+------------------+
+  |  Total Books     |  Total Members   |  Books Issued    |  Pending Returns |
+  |  (count of all   |  (count of all   |  (currently out) |  (overdue books) |
+  |   books in stock)|   students)      |                  |                  |
+  +------------------+------------------+------------------+------------------+
+
+Below the cards, a "Recent Activity" table shows the latest 10 book issue
+transactions (Title, Student, Date, Status).
+
+The sidebar on the left contains all navigation buttons (refer to Section 3).
+
+
+================================================================================
+3. SIDEBAR NAVIGATION
+================================================================================
+
+The gray sidebar on the left side of every screen organizes navigation buttons
+by category:
+
+  DASHBOARD        → Return to the main dashboard view.
+  -----------------------
+  FACULTIES        → Manage academic faculties/departments.
+  BATCHES          → Manage batches/semesters under each faculty.
+  STUDENTS         → Manage student records.
+  CATEGORIES       → Manage book categories (Fiction, Science, etc.).
+  AUTHORS          → Manage author records.
+  PUBLISHERS       → Manage publisher records.
+  -----------------------
+  BOOKS            → Manage book titles/master records.
+  BOOK COPIES      → Manage individual physical copies of books.
+  -----------------------
+  ISSUE BOOK       → Issue books to students.
+  RETURN BOOK      → Process book returns.
+  RESERVATIONS     → Manage book reservations.
+  -----------------------
+  USERS            → View system user accounts (read-only).
+  -----------------------
+  EXIT             → Close the application.
+
+Click any button to open the corresponding form. The form opens as a pop-up
+window. Close it to return to the Dashboard.
+
+
+================================================================================
+4. COMMON OPERATIONS
+================================================================================
+
+Every management form uses the same set of action buttons:
+
+  +--------+  +--------+  +--------+  +--------+  +--------+  +---------+
+  |  ADD   |  |  EDIT  |  |  SAVE  |  | DELETE |  | CANCEL |  | SEARCH  |
+  +--------+  +--------+  +--------+  +--------+  +--------+  +---------+
+   (Green)     (Orange)     (Blue)      (Red)       (Gray)      (Teal)
+
+  ADD (Green):
+    - Clears all input fields and enables them for data entry.
+    - The first field receives focus automatically.
+    - SAVE and CANCEL buttons become active. Click CANCEL to abort.
+
+  EDIT (Orange):
+    - First select a row in the table by clicking on it.
+    - Enables input fields so you can modify the pre-filled data.
+    - Click SAVE to confirm changes, or CANCEL to discard.
+
+  SAVE (Blue):
+    - Validates all fields (required fields, formats, lengths).
+    - If validation fails, an error message is shown and nothing is saved.
+    - If validation passes, the record is saved to the database.
+    - The table refreshes to show the new or updated record.
+    - Input fields are disabled again.
+
+  DELETE (Red):
+    - First select a row in the table.
+    - A confirmation dialog appears: "Delete this record?"
+    - Click YES to delete, NO to cancel.
+    - If the record is linked to other records (e.g., a Faculty with
+      Students), deletion is blocked with a warning message.
+
+  CANCEL (Gray):
+    - Aborts the current Add or Edit operation.
+    - Clears all input fields and disables them.
+
+  SEARCH (Teal):
+    - Type a keyword in the search box (right side, has placeholder text).
+    - Click SEARCH or press Enter.
+    - The table filters to show only matching records.
+    - To show all records again, clear the search box and click SEARCH.
+
+  IMPORTANT: Only one of ADD/EDIT is active at a time. You must SAVE or
+             CANCEL before starting another operation.
+
+
+================================================================================
+5. FACULTIES MANAGEMENT
+================================================================================
+
+  Purpose: Define academic faculties/departments (e.g., "Science & Technology",
+           "Management", "Humanities").
+
+  Fields:
+    Faculty Code*  — Short code (e.g., "SCI", "MGT"). Must be unique. Max 20 chars.
+    Faculty Name*  — Full name. Max 100 chars. Letters and spaces only.
+    Description    — Optional notes about the faculty.
+
+  (*) Required field.
+
+  Notes:
+    - A Faculty cannot be deleted if it has Batches or Students linked to it.
+    - Faculty Codes must be unique.
+
+
+================================================================================
+6. BATCHES MANAGEMENT
+================================================================================
+
+  Purpose: Define batches/semesters under each faculty (e.g., "BSc CS 2024-2028",
+           "MBA 2023-2025").
+
+  Fields:
+    Batch Code*    — Short code (e.g., "BCS2024"). Must be unique. Max 20 chars.
+    Batch Name*    — Full name. Max 100 chars.
+    Faculty*       — Select the parent faculty from the dropdown.
+    Start Year     — Optional. 4-digit year (1900–2100). Numbers only.
+    End Year       — Optional. 4-digit year. Must be ≥ Start Year.
+
+  (*) Required field.
+
+  Notes:
+    - Select a Faculty FIRST, then fill other fields.
+    - A Batch cannot be deleted if it has Students linked to it.
+
+
+================================================================================
+7. STUDENTS MANAGEMENT
+================================================================================
+
+  Purpose: Manage student records (library members).
+
+  Fields:
+    Student Code*  — Unique identifier. Max 20 chars.
+    Roll Number*   — Student's roll number. Max 20 chars.
+    First Name*    — Letters and spaces only. Max 50 chars.
+    Last Name*     — Letters and spaces only. Max 50 chars.
+    Email          — Optional. Must be a valid email format if provided.
+    Phone          — Optional. Digits only (0–9). Max 10 digits.
+    Faculty*       — Select from the dropdown.
+    Batch*         — Select from the dropdown (filtered by selected Faculty).
+    Active         — Checkbox (default checked). Uncheck to deactivate.
+
+  (*) Required field.
+
+  Important Flow:
+    1. Select a Faculty FIRST.
+    2. The Batch dropdown automatically loads only batches belonging to that
+       faculty.
+    3. Then select a Batch.
+
+  Notes:
+    - Student Code must be unique.
+    - A Student cannot be deleted if they have linked issue transactions or
+      reservations.
+    - Deactivating a student does NOT delete their history; it only prevents
+      new issues and reservations.
+
+
+================================================================================
+8. CATEGORIES MANAGEMENT
+================================================================================
+
+  Purpose: Define book categories (e.g., "Fiction", "Science", "History",
+           "Reference").
+
+  Fields:
+    Category Code*  — Short code. Must be unique. Max 20 chars.
+    Category Name*  — Full name. Max 100 chars. Letters and spaces only.
+    Description     — Optional.
+
+  (*) Required field.
+
+  Notes:
+    - Category Code must be unique.
+    - A Category cannot be deleted if Books use it.
+
+
+================================================================================
+9. AUTHORS MANAGEMENT
+================================================================================
+
+  Purpose: Manage author records.
+
+  Fields:
+    Author Code*   — Short code. Must be unique. Max 20 chars.
+    First Name*    — Letters and spaces only. Max 50 chars.
+    Last Name*     — Letters and spaces only. Max 50 chars.
+    Biography      — Optional. Long text about the author.
+
+  (*) Required field.
+
+  Notes:
+    - Author Code must be unique.
+    - An Author cannot be deleted if Books reference them.
+
+
+================================================================================
+10. PUBLISHERS MANAGEMENT
+================================================================================
+
+  Purpose: Manage publisher records.
+
+  Fields:
+    Publisher Code*  — Short code. Must be unique. Max 20 chars.
+    Publisher Name*  — Full name. Max 100 chars. Letters and spaces only.
+    Address          — Optional. Free text.
+    Phone            — Optional. Digits only. Max 10 digits.
+    Email            — Optional. Valid email format.
+
+  (*) Required field.
+
+  Notes:
+    - Publisher Code must be unique.
+    - A Publisher cannot be deleted if Books reference them.
+
+
+================================================================================
+11. BOOKS MANAGEMENT
+================================================================================
+
+  Purpose: Manage the master book catalog (book titles).
+
+  Fields:
+    Book Code*       — Short code. Must be unique. Max 20 chars.
+    Title*           — Book title. Max 200 chars.
+    ISBN             — Optional. Must be 10 or 13 digits (hyphens allowed).
+    Edition          — Optional. Free text (e.g., "2nd Edition").
+    Category*        — Select from dropdown.
+    Author*          — Select from dropdown.
+    Publisher*       — Select from dropdown.
+    Publication Year — Optional. 4-digit year (1900–2100). Numbers only.
+    Page Count       — Optional. Positive whole number. Numbers only.
+    Description      — Optional. Long text about the book.
+
+  (*) Required field.
+
+  Notes:
+    - Book Code must be unique.
+    - A Book cannot be deleted if it has any copies or transaction history.
+    - Adding a Book is step 1; you still need to add individual copies
+      via BOOK COPIES before the book can be issued.
+
+
+================================================================================
+12. BOOK COPIES MANAGEMENT
+================================================================================
+
+  Purpose: Manage individual physical copies of books. A single book title can
+           have multiple copies (e.g., 5 copies of "Harry Potter").
+
+  Fields:
+    Accession Number*  — Unique ID for this physical copy. Max 50 chars.
+    Barcode*           — Barcode label. Max 50 chars.
+    Book*              — Select the book title from the dropdown.
+    Shelf Location     — Optional. Where the copy is shelved (e.g., "A3-12").
+    Status             — Dropdown: Available, Issued, Damaged, Lost, Weeded Out.
+                         Default is "Available".
+    Purchase Date      — Optional. Date picker.
+    Price              — Optional. Decimal number (e.g., 599.00).
+
+  (*) Required field.
+
+  Notes:
+    - A copy's Status is automatically updated:
+      - When issued → changes to "Issued"
+      - When returned → changes back to "Available"
+    - You can manually set Status to "Damaged", "Lost", or "Weeded Out" to
+      remove the copy from circulation.
+    - Only copies with Status = "Available" appear in the issue dropdown.
+
+
+================================================================================
+13. USERS MANAGEMENT
+================================================================================
+
+  Purpose: View system user accounts. This is a read-only view — no data can
+           be added, edited, or deleted. User management is performed directly
+           by the database administrator.
+
+  The form displays a searchable list of all users with their Username,
+  Full Name, Email, Role, and Active status.
+
+  Notes:
+    - No Add, Edit, or Delete operations are available.
+    - New users can only be created by a database administrator.
+    - Passwords are stored securely using PBKDF2 hashing and cannot be
+      recovered — only reset.
+
+
+================================================================================
+14. ISSUE BOOK (Transactions)
+================================================================================
+
+  Purpose: Issue a book to a student.
+
+  Flow:
+    1. Click ADD.
+    2. Enter Issue Number (a unique reference number).
+    3. Select a Student from the dropdown (shows code + name).
+    4. Select a Book Copy from the dropdown (shows accession number + title).
+       NOTE: Only available copies are listed.
+    5. Issue Date defaults to today.
+    6. Due Date defaults to today + 14 days. Adjust as needed.
+    7. Status defaults to "Issued". Can be changed to "Overdue" if needed.
+    8. Remarks (optional).
+    9. Click SAVE.
+
+  What happens on save:
+    - The system checks if this student already has an active issue for the
+      same book (duplicate issue is blocked).
+    - The system verifies the copy is still available.
+    - A new issue transaction is recorded.
+    - The copy's status changes to "Issued".
+    - The copy disappears from the selection dropdown.
+
+  Editing an existing issue:
+    - You can modify the issue number, student, copy, dates, status, or
+      remarks. The copy status is NOT changed when editing (the book is
+      assumed to already be issued).
+
+
+================================================================================
+15. RETURN BOOK (Transactions)
+================================================================================
+
+  Purpose: Process a book return.
+
+  Flow:
+    1. Click ADD.
+    2. Select an Issue Transaction from the dropdown:
+       "IssueNumber — StudentName — BookTitle".
+       NOTE: Only currently issued or overdue transactions are listed.
+    3. Return Date defaults to today.
+    4. Fine Amount: If the book is returned late, enter the fine amount.
+       Must be a non-negative decimal number.
+    5. Check "Fine Paid" if the student pays the fine immediately.
+    6. Remarks (optional).
+    7. Click SAVE.
+
+  What happens on save:
+    - The system verifies the issue is still active (Issued or Overdue).
+    - A new return transaction is recorded.
+    - The issue status changes to "Returned".
+    - The book copy status changes back to "Available".
+    - The issue disappears from the selection dropdown.
+
+  Important: If a fine is recorded but NOT marked as paid, it will need to
+             be collected separately through the return transaction's status.
+
+
+================================================================================
+16. RESERVATIONS
+================================================================================
+
+  Purpose: Allow students to reserve a book they want to borrow.
+
+  Flow:
+    1. Click ADD.
+    2. Select a Student from the dropdown.
+    3. Select a Book from the dropdown.
+    4. Reservation Date defaults to today.
+    5. Expiry Date defaults to today + 7 days.
+    6. Status: Active (default), Fulfilled, Cancelled, or Expired.
+    7. Notes (optional).
+    8. Click SAVE.
+
+  Notes:
+    - Reservations are per Book (title), not per copy. The librarian assigns
+      an available copy when fulfilling the reservation.
+    - Expiry Date must be on or after Reservation Date.
+
+
+================================================================================
+17. FREQUENTLY ASKED QUESTIONS
+================================================================================
+
+  Q: I clicked ADD but the fields are disabled.
+  A: This should not happen. If fields remain disabled, click CANCEL and
+     try ADD again. If the problem persists, restart the application.
+
+  Q: I typed a number in a name field but nothing appears.
+  A: Name fields for Student, Author, Category, and Publisher names only
+     accept letters (A–Z, a–z) and spaces. Digits and special characters are
+     blocked. Batch Name and Faculty Name fields do allow digits.
+
+  Q: I cannot type more than 10 digits in the Phone field.
+  A: Phone fields are limited to 10 digits (standard mobile number length).
+     If you need a longer number, contact your system administrator.
+
+  Q: I entered a valid email but it says "Invalid email format".
+  A: The email must be in standard format like "user@domain.com". Make sure
+     there are no extra spaces or special characters. Only one "@" symbol
+     is allowed.
+
+  Q: The Faculty dropdown is empty.
+  A: You must first add some Faculties via the FACULTIES form before they
+     appear in dropdowns elsewhere.
+
+  Q: Why can't I delete this record?
+  A: The record has child records linked to it. For example, you cannot
+     delete a Faculty that has Students. Delete or reassign the child
+     records first.
+
+  Q: I returned a book but it still shows as "Issued" in the table.
+  A: Click the SEARCH button or refresh the data. The grid may show cached
+     data. If it still shows as Issued, check the RETURN BOOK form to
+     confirm the return was saved successfully.
+
+  Q: The book copy I want to issue is not in the dropdown.
+  A: Only copies with Status = "Available" appear in the issue dropdown.
+     The copy may be Issued, Damaged, Lost, or Weeded Out. Check the
+     BOOK COPIES form to see its current status.
+
+  Q: Can I issue the same book to the same student twice?
+  A: Yes, but only after the first copy is returned. While the first copy is
+     still out, issuing another copy of the same book to the same student
+     is blocked.
+
+  Q: I forgot my password.
+  A: Contact your system administrator. Passwords are stored in encrypted
+     format and cannot be recovered, but they can be reset.
+
+  Q: The SAVE button is grayed out.
+  A: You must click ADD (for a new record) or EDIT (to modify an existing
+     record) first. The SAVE button only becomes active during an Add or
+     Edit operation.
+
+
+================================================================================
+                    END OF USER MANUAL
+================================================================================

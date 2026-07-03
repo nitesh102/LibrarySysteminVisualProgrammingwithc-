@@ -1,0 +1,611 @@
+===============================================================================
+           LIBRARY MANAGEMENT SYSTEM - PROJECT FLOW & CODE EXPLANATION
+===============================================================================
+
+TABLE OF CONTENTS
+-----------------
+1.  OVERALL ARCHITECTURE
+2.  APPLICATION ENTRY POINT (Program.cs)
+3.  DATABASE LAYER (DatabaseHelper.cs)
+4.  THEME & VALIDATION HELPERS (Theme.cs)
+5.  SIDEBAR NAVIGATION (SidebarControl.cs)
+6.  LOGIN FORM (LoginForm.cs)
+7.  DASHBOARD (Dashboard.cs)
+8.  CRUD FORM PATTERN (Used by all management forms)
+9.  FORM-BY-FORM EXPLANATION
+10. ISSUE/RETURN TRANSACTION FLOW
+11. VALIDATION LAYER
+
+
+===============================================================================
+1. OVERALL ARCHITECTURE
+===============================================================================
+
+The project is a Windows Forms (WinForms) application written in C# targeting
+.NET 10. It follows a traditional 3-tier architecture:
+
+  [UI Layer]      -> Windows Forms with a sidebar navigation pattern
+  [Business Layer] -> Code-behind in each form (validation, state management)
+  [Data Layer]     -> Direct ADO.NET via Microsoft.Data.SqlClient to SQL Server
+
+Key design patterns used:
+  - Static helper class (Theme.cs) for reusable UI styling and validation.
+  - Static event-based navigation (SidebarControl.NavigationRequested) for
+    opening child forms from the sidebar.
+  - Boolean state flags (_isNew, _isAdding) and an _editingId integer in every
+    CRUD form to manage Add vs Edit mode.
+  - Null-conditional value handling via DatabaseHelper.NullIfEmpty(),
+    ParseIntOrNull(), ParseDecimalOrNull().
+
+
+===============================================================================
+2. APPLICATION ENTRY POINT (Program.cs)
+===============================================================================
+
+  File: Program.cs
+
+  static void Main()
+  {
+      ApplicationConfiguration.Initialize();  // Enables modern visual styles
+      Application.Run(new LoginForm());        // Starts the login form
+  }
+
+The application starts by showing the LoginForm. When login succeeds, the
+LoginForm hides itself and opens the Dashboard. The Dashboard becomes the
+main hub. When the Dashboard closes, Application.Exit() runs.
+
+Flow:  LoginForm -> Dashboard -> (Child forms opened via sidebar)
+
+
+===============================================================================
+3. DATABASE LAYER (DatabaseHelper.cs)
+===============================================================================
+
+  File: DatabaseHelper.cs
+
+This is a static class providing:
+
+  ConnectionString  - Hardcoded connection to LocalDB or SQL Server Express.
+                      Points to "LibaryDB" database.
+
+  GetConnection()   - Returns a new SqlConnection using the connection string.
+                      Each form calls this, opens it, uses it, and disposes it.
+                      This is "connection per operation" - no connection pooling
+                      issues since ADO.NET manages pooling internally.
+
+  NullIfEmpty(s)    - Returns DBNull.Value if the string is null/empty/whitespace,
+                      otherwise returns the trimmed string. Used for optional
+                      database columns (e.g., Email, Phone, Description).
+
+  ParseIntOrNull(s) - Tries to parse an integer; returns DBNull on failure.
+                      Used for nullable INT columns like StartYear, PageCount.
+
+  ParseDecimalOrNull(s) - Same as above but for DECIMAL columns like Price.
+
+Why these helpers exist:
+  To avoid repetitive null-checking code in every Save method. Instead of
+  writing "string.IsNullOrWhiteSpace(x) ? DBNull.Value : x" in every form,
+  we just call DatabaseHelper.NullIfEmpty(x).
+
+
+===============================================================================
+4. THEME & VALIDATION HELPERS (Theme.cs)
+===============================================================================
+
+  File: Theme.cs
+
+This is the largest helper class. It handles:
+
+  A. STYLING CONSTANTS
+     - Primary, Accent, Background, Surface, Border colors as static Color fields
+     - Button colors (BtnAdd, BtnEdit, BtnSave, BtnDelete, BtnCancel, BtnSearch)
+       with hover variants
+     - Used by StyleActionButton() to apply consistent coloring
+
+  B. UI METHODS
+      - SetPlaceholder() - Uses Enter/Leave events to show placeholder text
+        in TextBoxes. When the TextBox gains focus and its text matches the
+        placeholder, the text is cleared and the color changes to black.
+        When it loses focus and is empty, the placeholder reappears in gray.
+     - SetupSearch() - Configures a search TextBox and Button pair with
+       placeholder text and repositioning logic (anchored to top-right).
+      - StyleDGV() - Applies a clean, modern look to DataGridView controls:
+        white headers, single horizontal border lines, custom row height (36px),
+        Segoe UI font, and white header background.
+     - SetupSNColumn() - Shows row headers with serial numbers (1, 2, 3...)
+       using the RowPostPaint event. This is needed because DataGridView
+       doesn't natively show row numbers.
+     - StyleActionButton() - Applies FlatStyle, colors, hover effects, and
+       cursor to buttons based on their Action enum (Add=Green, Edit=Orange,
+       Save=Blue, Delete=Red, Cancel=Gray, Search=Teal).
+     - InjectSidebar() - Adds a SidebarControl to any form and shifts all
+       existing controls right by 220px (sidebar width). Uses SuppressSidebar
+       flag to avoid double-injection when a form is opened as a child.
+
+  C. VALIDATION METHODS
+     - IsValidEmail() - Uses System.Net.Mail.MailAddress to validate email.
+       Returns true for empty strings (optional field convention).
+     - IsValidYear() - Checks year is between 1900 and 2100.
+     - IsPositiveDecimal() / IsNonNegativeDecimal() - Decimal parsing + range.
+     - IsPositiveInt() - Integer parsing + positive check.
+     - HashPassword() / VerifyPassword() - PBKDF2 with SHA-256, 100,000
+       iterations, random 16-byte salt. Stores as "salt:hash" base64 format.
+
+  D. KEYPRESS VALIDATION (Added during validation enhancement)
+     - Name_KeyPress() - Blocks any key that is NOT a letter, space, or control
+       key. Used on name fields (FirstName, LastName, FacultyName, etc.).
+     - DigitsOnly_KeyPress() - Blocks any key that is NOT a digit or control
+       key. Used on phone, year, page count fields.
+     - Decimal_KeyPress() - Blocks non-digit, non-decimal-point, non-control
+       keys. Also prevents multiple decimal points in the same TextBox.
+
+Why Theme.cs exists:
+  To centralize all UI styling and validation logic so that every form doesn't
+  need to duplicate color definitions, event handlers, or validation rules.
+  This makes the UI consistent and reduces code duplication.
+
+
+===============================================================================
+5. SIDEBAR NAVIGATION (SidebarControl.cs)
+===============================================================================
+
+  File: SidebarControl.cs
+
+This is a UserControl docked to the left side of every form (220px wide).
+
+Key design:
+  - Uses a FlowLayoutPanel with FlowDirection.TopDown to stack navigation
+    buttons vertically.
+  - Separator panels (1px height, gray) group related sections.
+  - Each button click fires NavigationRequested event with the Form Type
+    (e.g., typeof(StudentsForm)). The Dashboard subscribes to this event and
+    opens the corresponding form as a modal dialog.
+  - The Dashboard sets Theme.SuppressSidebar = true before opening child
+    forms to prevent double-sidebar injection.
+  - A Logout button at the bottom confirms then calls Application.Exit().
+
+NavigationRequested is a static event (event Action<Type?>). This means:
+  - Any form with the sidebar can listen for navigation events.
+  - Null type means "show dashboard view" (i.e., the Dashboard itself).
+  - Static event means all instances share the same event - only the active
+    Dashboard subscribes, so this is safe.
+
+Navigation button labels:
+  Dashboard
+  ---
+  Faculties, Batches, Students
+  Categories, Authors, Publishers
+  ---
+  Books, Book Copies
+  ---
+  Issue Book, Return Book, Reservations
+  Fine Payments, Audit Logs
+  ---
+  Users, Library Settings
+  ---
+  Logout
+
+
+===============================================================================
+6. LOGIN FORM (LoginForm.cs)
+===============================================================================
+
+  File: LoginForm.cs
+
+Purpose: Authenticate users before granting access.
+
+Flow:
+  1. User enters username and password.
+  2. On login click, validates both fields are non-empty.
+  3. Queries: SELECT UserId, FullName, Role, PasswordHash FROM Users
+     WHERE Username = @u AND IsActive = 1
+  4. Password verification logic:
+     a. If stored hash contains ':' (new-style PBKDF2 format), use
+        Theme.VerifyPassword() which extracts salt/hash and runs PBKDF2.
+     b. If stored hash is plain text (legacy), compare directly, then
+        IMMEDIATELY upgrade to hashed format in the database using
+        Theme.HashPassword(). This allows seamless migration from plain
+        text to hashed passwords.
+  5. On success: hides LoginForm, shows Dashboard, and hooks
+     dashboard.FormClosed to Application.Exit().
+  6. On failure: shows error in lblStatus, clears password field.
+
+Validation:
+  - Empty field check (no regex or min-length at login - that's enforced
+    when the user record is created/edited in UsersForm).
+  - Database connection errors show a MessageBox and status text.
+
+
+===============================================================================
+7. DASHBOARD (Dashboard.cs)
+===============================================================================
+
+  File: Dashboard.cs
+
+Purpose: Main hub showing summary statistics and recent activity.
+
+Flow:
+  1. On Load, calls LoadDashboardData() which runs 4 COUNT queries:
+     - Total Books
+     - Total Members (Students)
+     - Books Currently Issued (Status = 'Issued' or 'Overdue')
+     - Pending Returns (where DueDate < GETDATE())
+  2. Also loads Top 10 recent issue transactions into a DataGridView.
+  3. Sidebar navigation: When a sidebar button is clicked, OnSidebarNavigation
+     checks _isFormOpen flag (prevents opening multiple forms). It creates
+     the form instance via Activator.CreateInstance(type) and opens it as
+     a modal dialog (ShowDialog). When the dialog closes, it refreshes the
+     dashboard data.
+
+Two display modes:
+  - Dashboard view: Shows stats + recent activity (default).
+  - ShowFormInPanel() method exists but is not used in the current flow.
+    All child forms open as modal dialogs instead.
+
+Resize handling:
+  - RepositionControls() adjusts the "Recent Activity" group box position
+    and width on form resize. This ensures it fills available space below
+    the stats panel.
+
+
+===============================================================================
+8. CRUD FORM PATTERN (Used by ALL management forms)
+===============================================================================
+
+Every management form (Students, Authors, Publishers, Categories, Faculties,
+Batches, Books, BookCopies, Users, LibrarySettings, IssueTransactions,
+ReturnTransactions, Reservations, FinePayments) follows the exact same
+pattern. Understanding one means understanding all.
+
+  A. STATE VARIABLES (3 fields)
+     - _isNew (bool):  True for new record, false for editing existing.
+     - _editingId (int): The database ID of the record being edited (0 = none).
+     - _isAdding (bool): True when the form is in add/edit mode (fields enabled).
+
+  B. CONSTRUCTOR
+     - Calls InitializeComponent() (generated by the Designer).
+     - Calls Theme.InjectSidebar(this) to add the sidebar.
+     - Configures the DataGridView: sets AutoGenerateColumns = false, then
+       manually binds each column's Name and DataPropertyName to the expected
+       database column. Foreign key columns are set Visible = false so they
+       exist for data binding but don't display.
+     - Subscribes KeyPress events for validation.
+     - Calls Theme.SetupSearch for the search box.
+     - Calls Theme.StyleDGV, Theme.SetupSNColumn.
+     - Styles each button via Theme.StyleActionButton.
+     - Subscribes all event handlers:
+       Load, btnSearch.Click, dgv.SelectionChanged,
+       btnAdd.Click, btnEdit.Click, btnSave.Click, btnDelete.Click,
+       btnCancel.Click, and any form-specific events (e.g., cboFaculty change).
+
+  C. LoadData(string? search)
+     - Builds a SQL SELECT query (optionally with WHERE LIKE clause for search).
+     - Loads results into a DataTable.
+     - Sets DataSource of the DataGridView to the DataTable.
+     - Shows record count in a status label (tsslStatus).
+     - Wrapped in try-catch to show connection errors.
+
+  D. Dgv_SelectionChanged
+     - Fires when user clicks a row in the DataGridView.
+     - If _isAdding is true (we're in add mode), returns early to avoid
+       overwriting the form fields.
+     - Reads the current row's cells into the corresponding text boxes.
+     - For forms with foreign key ComboBoxes, tries to set SelectedValue.
+     - _editingId is set to the primary key value from the selected row.
+
+  E. BtnAdd_Click
+     - Sets _isNew = true, _isAdding = true, _editingId = 0.
+     - Calls ClearFields() and EnableFields(true).
+     - Sets focus to the first input field.
+
+  F. BtnEdit_Click
+     - If _editingId == 0 (no row selected), shows a warning and returns.
+     - Sets _isNew = false, _isAdding = false.
+     - Calls EnableFields(true) so user can modify the pre-filled data.
+
+  G. BtnSave_Click  (The heart of validation)
+     - Reads all text fields into local variables.
+     - Runs validation checks in sequence:
+       1. Required field checks (IsNullOrWhiteSpace for text, SelectedValue
+          == null for ComboBoxes). Shows MessageBox and returns on failure.
+       2. Max length checks (code.Length > N). Shows MessageBox and returns.
+       3. Format checks (email, year, ISBN, page count, price, fine amount).
+          Shows MessageBox and returns.
+     - Opens a database connection.
+     - If _isNew: Runs INSERT SQL with parameters (using DatabaseHelper
+       helpers for optional fields).
+     - If !_isNew: Runs UPDATE SQL with @id parameter.
+     - Catches SqlException for duplicate key (2627, 2601) or FK constraint
+       (547) violations and shows user-friendly messages.
+     - After successful save: calls _isAdding = false; EnableFields(false);
+       LoadData() to refresh the grid.
+
+  H. BtnDelete_Click
+     - If _editingId == 0, shows warning and returns.
+     - Confirms with MessageBox (Yes/No).
+     - Runs DELETE SQL.
+     - Catches FK violation (547) with a friendly message.
+     - Clears fields and reloads data.
+
+  I. BtnCancel_Click
+     - Resets _isAdding, _editingId, clears fields, disables them.
+
+  J. ClearFields()
+     - Clears all TextBox controls.
+     - Resets ComboBox selections to -1 (no selection) where applicable.
+     - Resets CheckBox to default state (usually checked).
+
+  K. EnableFields(bool)
+     - Enables/disables all input controls (TextBox, ComboBox, CheckBox).
+     - Enables/disables Save and Cancel buttons.
+     - Inverse-enables Add, Edit, Delete buttons (they are enabled only when
+       NOT in add/edit mode).
+
+
+===============================================================================
+9. FORM-BY-FORM EXPLANATION
+===============================================================================
+
+9a. FACULTIES FORM (FacultiesForm.cs)
+-------------------------------------
+  Table: Faculties (FacultyId, FacultyCode, FacultyName, Description)
+  Fields: txtFacultyCode (required, max 20), txtFacultyName (required, max 100,
+          alpha-only via KeyPress), txtDescription (optional)
+  Search: By FacultyCode or FacultyName
+  Notes: Faculty is a parent entity to both Batches and Students. When a
+         Faculty is deleted, the database FK constraint prevents deletion if
+         any Batches or Students reference it (error 547).
+
+9b. BATCHES FORM (BatchesForm.cs)
+---------------------------------
+  Table: Batches (BatchId, BatchCode, BatchName, FacultyId, StartYear, EndYear)
+  Fields: txtBatchCode (required, max 20), txtBatchName (required, max 100,
+          alpha-only via KeyPress), cboFaculty (DropDownList, required),
+          txtStartYear (optional, digits-only via KeyPress, validated 1900-2100),
+          txtEndYear (optional, digits-only via KeyPress, validated 1900-2100)
+  Validation: StartYear must be <= EndYear if both provided.
+  Search: By BatchCode, BatchName, or FacultyName
+  Notes: ComboBox is populated from Faculties table. The form loads faculties
+         on Load and uses them for the dropdown.
+
+9c. STUDENTS FORM (StudentsForm.cs)
+-----------------------------------
+  Table: Students (StudentId, StudentCode, RollNumber, FirstName, LastName,
+         Email, Phone, FacultyId, BatchId, IsActive)
+  Fields: txtStudentCode (required, max 20), txtRollNumber (required, max 20),
+          txtFirstName (required, max 50, alpha-only via KeyPress),
+          txtLastName (required, max 50, alpha-only via KeyPress),
+          txtEmail (optional, validated format), txtPhone (optional, digits-only,
+          max 10 via MaxLength), cboFaculty (DropDownList, required),
+          cboBatch (DropDownList, required), chkIsActive (default checked)
+  Special: CboFaculty_SelectedIndexChanged event handler loads batches for the
+           selected faculty via LoadBatches(facultyId). This creates a cascading
+           dropdown: selecting a Faculty filters the available Batches.
+  Search: By StudentCode, RollNumber, FirstName, or LastName
+  Notes: Students have a composite foreign key -> Faculties and Batches.
+
+9d. CATEGORIES FORM (CategoriesForm.cs)
+---------------------------------------
+  Table: Categories (CategoryId, CategoryCode, CategoryName, Description)
+  Fields: txtCategoryCode (required, max 20), txtCategoryName (required,
+          max 100, alpha-only via KeyPress), txtDescription (optional)
+  Search: By CategoryCode or CategoryName
+  Notes: Categories are used to classify Books (e.g., Fiction, Science, History).
+
+9e. AUTHORS FORM (AuthorsForm.cs)
+---------------------------------
+  Table: Authors (AuthorId, AuthorCode, FirstName, LastName, Biography)
+  Fields: txtAuthorCode (required, max 20), txtFirstName (required, max 50,
+          alpha-only via KeyPress), txtLastName (required, max 50, alpha-only
+          via KeyPress), txtBiography (optional, free text)
+  Search: By AuthorCode, FirstName, or LastName
+  Notes: Authors are linked to Books. Deleting an author with books is blocked.
+
+9f. PUBLISHERS FORM (PublishersForm.cs)
+---------------------------------------
+  Table: Publishers (PublisherId, PublisherCode, PublisherName, Address, Phone, Email)
+  Fields: txtPublisherCode (required, max 20), txtPublisherName (required,
+          max 100, alpha-only via KeyPress), txtAddress (optional),
+          txtPhone (optional, digits-only, max 10), txtEmail (optional, format check)
+  Search: By PublisherCode, PublisherName, or Email
+  Notes: Publishers are linked to Books. Deleting a publisher with books is blocked.
+
+9g. BOOKS FORM (BooksForm.cs)
+-----------------------------
+  Table: Books (BookId, BookCode, Title, ISBN, Edition, PublicationYear,
+         CategoryId, AuthorId, PublisherId, PageCount, Description)
+  Fields: txtBookCode (required, max 20), txtTitle (required, max 200),
+          txtISBN (optional, validates 10 or 13 digits after removing hyphens),
+          txtEdition (optional), txtPublicationYear (optional, digits-only via
+          KeyPress, validated 1900-2100), cboCategory (DropDownList, required),
+          cboAuthor (DropDownList, required), cboPublisher (DropDownList,
+          required), txtPageCount (optional, digits-only via KeyPress, validated
+          positive integer), txtDescription (optional)
+  Search: By BookCode, Title, or ISBN
+  Notes: Three ComboBoxes (Category, Author, Publisher) are populated via
+         separate DataAdapters. The Edition field has no validation - it can
+         contain any text like "2nd Edition" or "Revised".
+
+9h. BOOK COPIES FORM (BookCopiesForm.cs)
+----------------------------------------
+  Table: BookCopies (CopyId, BookId, AccessionNumber, Barcode, ShelfLocation,
+         Status, PurchaseDate, Price)
+  Fields: txtAccessionNumber (required, max 50), txtBarcode (required, max 50),
+          cboBook (DropDownList, required), txtShelfLocation (optional),
+          cboStatus (optional, free text, default "Available"),
+          dtpPurchaseDate (DateTimePicker, optional), txtPrice (optional,
+          decimal via KeyPress, validated non-negative)
+  Search: By AccessionNumber, Barcode, or Book Title
+  Notes: This is a "child" of Books. A Book can have multiple copies, each
+         with its own status (Available, Issued, Damaged, Lost, WeededOut).
+         The Status field is a free-text ComboBox (can type custom values).
+
+9i. USERS FORM (UsersForm.cs)
+-----------------------------
+  Table: Users (UserId, Username, PasswordHash, FullName, Email, Phone, Role, IsActive)
+  Fields: txtUsername (required, max 50), txtPasswordHash (optional, min 4
+          chars when provided, uses UseSystemPasswordChar), txtFullName (required,
+          max 100, alpha-only via KeyPress), txtEmail (optional, format check),
+          txtPhone (optional, digits-only, max 10), cboRole (optional, free text,
+          default "Librarian"), chkIsActive (default checked)
+  Special: No Add button - users can only be Edited. The database trigger
+           TR_Users_PreventInsert blocks new user inserts except for 'admin'.
+  Search: By Username, FullName, Email, or Role
+  Notes: Password is stored as PBKDF2 hash. The PasswordHash field is only
+         updated when the user types a new password (left blank = keep existing).
+
+9j. LIBRARY SETTINGS FORM (LibrarySettingsForm.cs)
+---------------------------------------------------
+  Table: LibrarySettings (SettingId, SettingKey, SettingValue, Description)
+  Fields: txtSettingKey (required, max 100, unique), txtSettingValue (required,
+          max 500), txtDescription (optional)
+  Search: By SettingKey, SettingValue, or Description
+  Notes: Key-Value store for library configuration (e.g., fine rate per day,
+         max books per student, loan period in days).
+
+
+===============================================================================
+10. ISSUE/RETURN TRANSACTION FLOW
+===============================================================================
+
+This is the most complex part of the system involving multiple tables.
+
+10a. ISSUE TRANSACTIONS FORM (IssueTransactionsForm.cs)
+-------------------------------------------------------
+  Table: IssueTransactions (IssueId, IssueNumber, StudentId, CopyId, IssueDate,
+         DueDate, IssuedByUserId, Status, Remarks)
+
+  Flow when saving a new issue:
+    1. Validate required fields: IssueNumber, Student, Book Copy.
+    2. Validate IssueNumber max length (50).
+    3. Validate DueDate >= IssueDate.
+    4. **Duplicate book check** (added later): Checks if the student already
+       has an active issue (Status IN 'Issued','Overdue') for ANY copy of the
+       same book (same BookId). If yes, blocks with message.
+    5. **Copy availability check**: Queries BookCopies.Status for the selected
+       CopyId. Must be 'Available'.
+    6. INSERT into IssueTransactions.
+    7. UPDATE BookCopies SET Status = 'Issued' WHERE CopyId = @c.
+    8. On edit (existing issue): Only updates IssueTransactions fields; does
+       NOT change BookCopies status (the book is already issued).
+
+  ComboBox data sources:
+    - cboStudent: Students WHERE IsActive = 1, shown as "StudentCode - Name"
+    - cboCopy: BookCopies JOIN Books WHERE Status = 'Available', shown as
+      "AccessionNumber - Title". This ensures only available copies can be
+      selected. After issuing, LoadLookups() refreshes the list so the just-
+      issued copy disappears.
+
+10b. RETURN TRANSACTIONS FORM (ReturnTransactionsForm.cs)
+----------------------------------------------------------
+  Table: ReturnTransactions (ReturnId, IssueId, ReturnDate, ReceivedByUserId,
+         FineAmount, FinePaid, Remarks)
+
+  Flow when saving a return:
+    1. Validate that an Issue is selected.
+    2. Validate FineAmount (optional, must be non-negative decimal).
+    3. Check that the IssueTransaction Status is 'Issued' or 'Overdue'
+       (not already 'Returned').
+    4. INSERT into ReturnTransactions.
+    5. UPDATE IssueTransactions SET Status = 'Returned' WHERE IssueId = @i.
+    6. UPDATE BookCopies SET Status = 'Available' via JOIN with IssueTransactions
+       (sets the copy back to available so it can be re-issued).
+
+  ComboBox data source:
+    - cboIssue: IssueTransactions WHERE Status IN ('Issued','Overdue').
+      Shown as "IssueNumber - StudentName - BookTitle".
+    - After returning, LoadIssues() refreshes so the returned issue disappears.
+
+10c. FINE PAYMENTS FORM (FinePaymentsForm.cs)
+---------------------------------------------
+  Table: FinePayments (FineId, ReturnId, Amount, PaymentDate, PaymentMode,
+         ReceivedByUserId, Remarks)
+
+  Flow:
+    1. cboReturn shows ReturnTransactions WHERE FineAmount > 0 AND FinePaid = 0
+       (unpaid fines only).
+    2. Validate Return is selected, Amount is required and must be positive.
+    3. INSERT into FinePayments.
+    4. UPDATE ReturnTransactions SET FinePaid = 1 (marks fine as paid).
+
+10d. RESERVATIONS FORM (ReservationsForm.cs)
+--------------------------------------------
+  Table: Reservations (ReservationId, StudentId, BookId, ReservationDate,
+         ExpiryDate, Status, Notes)
+
+  Flow:
+    1. Select Student (from active students) and Book.
+    2. Validate ExpiryDate >= ReservationDate.
+    3. INSERT/UPDATE reservation record.
+    4. Status options: Active, Fulfilled, Cancelled, Expired.
+
+
+===============================================================================
+11. VALIDATION LAYER
+===============================================================================
+
+The application has THREE layers of validation:
+
+  LAYER 1: KEYPRESS EVENTS (Real-time, per-character)
+  ----------------------------------------------------
+  - Name_KeyPress: Blocks digits and special characters. Applied to:
+    txtFirstName, txtLastName, txtFullName, txtPublisherName,
+    txtCategoryName, txtFacultyName, txtBatchName.
+  - DigitsOnly_KeyPress: Blocks non-digits. Applied to:
+    txtPhone, txtStartYear, txtEndYear, txtPublicationYear, txtPageCount.
+  - Decimal_KeyPress: Allows digits + one decimal point. Applied to:
+    txtPrice, txtFineAmount, txtAmount.
+  - These are attached in the constructor of each form and cannot be bypassed
+    via keyboard input (paste via Ctrl+V is still possible but submit validation
+    catches those cases).
+
+  LAYER 2: SUBMIT-TIME VALIDATION (On Save button click)
+  ------------------------------------------------------
+  - Required field checks (IsNullOrWhiteSpace, SelectedValue == null).
+  - Max length checks (.Length > N).
+  - Format validation: email (MailAddress), year (1900-2100 range), ISBN
+    (10 or 13 digits), page count (positive int), price/amount (positive or
+    non-negative decimal).
+  - Date comparisons (DueDate >= IssueDate, ExpiryDate >= ReservationDate).
+  - Duplicate book issue check (Student already has active issue for same book).
+
+  LAYER 3: DATABASE CONSTRAINTS
+  -----------------------------
+  - UNIQUE constraints: UserCode, StudentCode, AuthorCode, PublisherCode,
+    CategoryCode, BatchCode, BookCode, AccessionNumber, Barcode, IssueNumber,
+    SettingKey, Username.
+  - CHECK constraints: Role IN ('Admin','Librarian','Staff'), BookCopy Status
+    IN ('Available','Issued','Damaged','Lost','WeededOut'), etc.
+  - FOREIGN KEY constraints prevent orphan records (e.g., delete a Faculty only
+    if no Batches or Students reference it).
+  - SQL errors are caught in try-catch and shown as user-friendly messages.
+    Duplicate key errors (2627, 2601) say "Duplicate code. Please use a unique
+    code." FK errors (547) say "Cannot delete: linked to other records."
+
+
+===============================================================================
+SUMMARY: CODE FLOW FOR A TYPICAL OPERATION
+===============================================================================
+
+  1. Application starts -> Program.Main() -> LoginForm appears.
+  2. User logs in -> Dashboard loads with stats.
+  3. User clicks sidebar button (e.g., "Students").
+  4. Dashboard.OnSidebarNavigation -> creates StudentsForm via Activator.
+  5. StudentsForm constructor runs:
+     - InitializeComponent() creates all controls.
+     - Theme.InjectSidebar() adds sidebar to this form.
+     - DataGridView columns are bound.
+     - KeyPress events are subscribed.
+     - Button styles are applied.
+     - Event handlers are wired.
+  6. StudentsForm_Load -> LoadFaculties() -> LoadData().
+  7. User clicks Add -> fields enabled, _isNew=true.
+  8. User fills fields (validation blocks bad keystrokes in real-time).
+  9. User clicks Save -> BtnSave_Click runs validation, then INSERT.
+  10. Grid refreshes, fields disabled.
+  11. User clicks a row -> DgvSelectionChanged loads data into fields.
+  12. User clicks Edit -> fields enabled, _isNew=false.
+  13. User modifies -> clicks Save -> UPDATE runs.
+  14. User clicks a row -> clicks Delete -> confirmation -> DELETE runs.
+  15. Close form -> dashboard refreshes.
+  16. Click Logout -> Application.Exit().

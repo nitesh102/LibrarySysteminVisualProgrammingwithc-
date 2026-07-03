@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Compile Update="AuditLogsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="AuthorsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BatchesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BookCopiesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BooksForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="CategoriesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Dashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FacultiesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FinePaymentsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="IssueTransactionsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="LibrarySettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="PublishersForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ReservationsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ReturnTransactionsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="SidebarControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="StudentsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UsersForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>

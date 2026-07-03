@@ -1,0 +1,71 @@
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Libary Managemenrt system.exe
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Libary Managemenrt system.deps.json
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Libary Managemenrt system.runtimeconfig.json
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Libary Managemenrt system.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Libary Managemenrt system.pdb
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.Bcl.Cryptography.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.Data.SqlClient.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.Data.SqlClient.Extensions.Abstractions.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.Data.SqlClient.Internal.Logging.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.Extensions.Options.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.Extensions.Primitives.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Logging.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Protocols.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.IdentityModel.Tokens.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\Microsoft.SqlServer.Server.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\cs\Microsoft.Data.SqlClient.resources.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\de\Microsoft.Data.SqlClient.resources.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\es\Microsoft.Data.SqlClient.resources.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\fr\Microsoft.Data.SqlClient.resources.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\it\Microsoft.Data.SqlClient.resources.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\ja\Microsoft.Data.SqlClient.resources.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\ko\Microsoft.Data.SqlClient.resources.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\pl\Microsoft.Data.SqlClient.resources.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\pt-BR\Microsoft.Data.SqlClient.resources.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\ru\Microsoft.Data.SqlClient.resources.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\tr\Microsoft.Data.SqlClient.resources.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\runtimes\unix\lib\net9.0\Microsoft.Data.SqlClient.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\runtimes\win\lib\net9.0\Microsoft.Data.SqlClient.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\bin\Debug\net10.0-windows\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary Managemenrt system.csproj.AssemblyReference.cache
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.AuditLogsForm.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.AuthorsForm.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.BatchesForm.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.BookCopiesForm.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.BooksForm.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.CategoriesForm.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.Dashboard.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.FacultiesForm.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.FinePaymentsForm.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.IssueTransactionsForm.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.LibrarySettingsForm.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.LoginForm.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.PublishersForm.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.ReservationsForm.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.ReturnTransactionsForm.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.SidebarControl.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.StudentsForm.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary_Managemenrt_system.UsersForm.resources
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary Managemenrt system.csproj.GenerateResource.cache
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary Managemenrt system.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary Managemenrt system.AssemblyInfoInputs.cache
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary Managemenrt system.AssemblyInfo.cs
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary Managemenrt system.csproj.CoreCompileInputs.cache
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary M.E2EB6D17.Up2Date
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary Managemenrt system.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\refint\Libary Managemenrt system.dll
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary Managemenrt system.pdb
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\Libary Managemenrt system.genruntimeconfig.cache
+C:\Users\madhav\OneDrive\Desktop\New folder (2)\Libary Managemenrt system\Libary Managemenrt system\obj\Debug\net10.0-windows\ref\Libary Managemenrt system.dll

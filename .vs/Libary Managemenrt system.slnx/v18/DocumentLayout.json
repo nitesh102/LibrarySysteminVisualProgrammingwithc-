@@ -1,0 +1,516 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\auditlogsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\auditlogsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|c:\\users\\madhav\\onedrive\\desktop\\new folder (2)\\libary managemenrt system\\libary managemenrt system\\databasehelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\databasehelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|c:\\users\\madhav\\onedrive\\desktop\\new folder (2)\\libary managemenrt system\\libary managemenrt system\\librarysettingsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\librarysettingsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|c:\\users\\madhav\\onedrive\\desktop\\new folder (2)\\libary managemenrt system\\libary managemenrt system\\issuetransactionsform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\issuetransactionsform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|c:\\users\\madhav\\onedrive\\desktop\\new folder (2)\\libary managemenrt system\\libary managemenrt system\\booksform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\booksform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|c:\\users\\madhav\\onedrive\\desktop\\new folder (2)\\libary managemenrt system\\libary managemenrt system\\loginform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\loginform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|c:\\users\\madhav\\onedrive\\desktop\\new folder (2)\\libary managemenrt system\\libary managemenrt system\\issuetransactionsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\issuetransactionsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\studentsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\studentsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\sidebarcontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\sidebarcontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|c:\\users\\madhav\\onedrive\\desktop\\new folder (2)\\libary managemenrt system\\libary managemenrt system\\sidebarcontrol.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\sidebarcontrol.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\batchesform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\batchesform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\usersform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\usersform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\reservationsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\reservationsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\publishersform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\publishersform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\loginform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\loginform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\librarysettingsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\librarysettingsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\issuetransactionsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\issuetransactionsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\finepaymentsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\finepaymentsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\facultiesform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\facultiesform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\dashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\dashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\categoriesform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\categoriesform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|c:\\users\\madhav\\onedrive\\desktop\\new folder (2)\\libary managemenrt system\\libary managemenrt system\\categoriesform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\categoriesform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\booksform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\booksform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\bookcopiesform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\bookcopiesform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\libary managemenrt system\\authorsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\authorsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|c:\\users\\madhav\\onedrive\\desktop\\new folder (2)\\libary managemenrt system\\libary managemenrt system\\auditlogsform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\auditlogsform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|c:\\users\\madhav\\onedrive\\desktop\\new folder (2)\\libary managemenrt system\\libary managemenrt system\\categoriesform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\categoriesform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|c:\\users\\madhav\\onedrive\\desktop\\new folder (2)\\libary managemenrt system\\libary managemenrt system\\finepaymentsform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\finepaymentsform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|c:\\users\\madhav\\onedrive\\desktop\\new folder (2)\\libary managemenrt system\\libary managemenrt system\\loginform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\loginform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|c:\\users\\madhav\\onedrive\\desktop\\new folder (2)\\libary managemenrt system\\libary managemenrt system\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{16241421-F1A3-D5BE-3DFC-664B0AFB6DC9}|Libary Managemenrt system\\Libary Managemenrt system.csproj|solutionrelative:libary managemenrt system\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "LibrarySettingsForm.cs",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\LibrarySettingsForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\LibrarySettingsForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\LibrarySettingsForm.cs",
+              "RelativeToolTip": "Libary Managemenrt system\\LibrarySettingsForm.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-24T16:04:12.456Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "IssueTransactionsForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\IssueTransactionsForm.Designer.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\IssueTransactionsForm.Designer.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\IssueTransactionsForm.Designer.cs",
+              "RelativeToolTip": "Libary Managemenrt system\\IssueTransactionsForm.Designer.cs",
+              "ViewState": "AgIAAMkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-24T16:03:23.756Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AuditLogsForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\AuditLogsForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\AuditLogsForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\AuditLogsForm.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\AuditLogsForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-22T15:25:24.978Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DatabaseHelper.cs",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\DatabaseHelper.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\DatabaseHelper.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\DatabaseHelper.cs",
+              "RelativeToolTip": "Libary Managemenrt system\\DatabaseHelper.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAAkAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-24T16:02:46.475Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:2:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "BooksForm.cs",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\BooksForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\BooksForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\BooksForm.cs",
+              "RelativeToolTip": "Libary Managemenrt system\\BooksForm.cs",
+              "ViewState": "AgIAAOgAAACYmZmZmZkXwPEAAABkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-24T16:08:29.144Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "IssueTransactionsForm.cs",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\IssueTransactionsForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\IssueTransactionsForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\IssueTransactionsForm.cs",
+              "RelativeToolTip": "Libary Managemenrt system\\IssueTransactionsForm.cs",
+              "ViewState": "AgIAAKoAAAAAAAAAAAAUwMIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-22T10:31:17.325Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LoginForm.cs",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\LoginForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\LoginForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\LoginForm.cs",
+              "RelativeToolTip": "Libary Managemenrt system\\LoginForm.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAgwAcAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-22T06:18:19.746Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "BatchesForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\BatchesForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\BatchesForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\BatchesForm.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\BatchesForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T06:50:03.673Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ReservationsForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\ReservationsForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\ReservationsForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\ReservationsForm.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\ReservationsForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T06:57:32.643Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "SidebarControl.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\SidebarControl.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\SidebarControl.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\SidebarControl.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\SidebarControl.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T08:05:13.843Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "StudentsForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\StudentsForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\StudentsForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\StudentsForm.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\StudentsForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T06:57:50.229Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "SidebarControl.resx",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\SidebarControl.resx",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\SidebarControl.resx",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\SidebarControl.resx",
+              "RelativeToolTip": "Libary Managemenrt system\\SidebarControl.resx",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-06-24T02:21:34.082Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "PublishersForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\PublishersForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\PublishersForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\PublishersForm.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\PublishersForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T06:57:23.092Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "LoginForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\LoginForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\LoginForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\LoginForm.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\LoginForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T06:56:57.508Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "UsersForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\UsersForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\UsersForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\UsersForm.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\UsersForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T06:57:58.906Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "LibrarySettingsForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\LibrarySettingsForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\LibrarySettingsForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\LibrarySettingsForm.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\LibrarySettingsForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T06:56:50.354Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "IssueTransactionsForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\IssueTransactionsForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\IssueTransactionsForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\IssueTransactionsForm.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\IssueTransactionsForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T06:56:40.45Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "CategoriesForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\CategoriesForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\CategoriesForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\CategoriesForm.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\CategoriesForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-22T10:43:13.061Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "FacultiesForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\FacultiesForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\FacultiesForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\FacultiesForm.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\FacultiesForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-21T16:58:15.925Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "FinePaymentsForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\FinePaymentsForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\FinePaymentsForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\FinePaymentsForm.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\FinePaymentsForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-22T10:43:00.035Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "CategoriesForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\CategoriesForm.Designer.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\CategoriesForm.Designer.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\CategoriesForm.Designer.cs",
+              "RelativeToolTip": "Libary Managemenrt system\\CategoriesForm.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-22T10:43:08.362Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "BooksForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\BooksForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\BooksForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\BooksForm.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\BooksForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T06:55:40.791Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Dashboard.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\Dashboard.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\Dashboard.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\Dashboard.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\Dashboard.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-21T16:25:54.205Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "BookCopiesForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\BookCopiesForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\BookCopiesForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\BookCopiesForm.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\BookCopiesForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T06:55:27.177Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "AuthorsForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\AuthorsForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\AuthorsForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\AuthorsForm.cs [Design]",
+              "RelativeToolTip": "Libary Managemenrt system\\AuthorsForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T06:49:05.947Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "AuditLogsForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\AuditLogsForm.Designer.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\AuditLogsForm.Designer.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\AuditLogsForm.Designer.cs",
+              "RelativeToolTip": "Libary Managemenrt system\\AuditLogsForm.Designer.cs",
+              "ViewState": "AgIAADUAAAAAAAAAAAAawOwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-23T05:30:00.652Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "CategoriesForm.cs",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\CategoriesForm.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\CategoriesForm.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\CategoriesForm.cs",
+              "RelativeToolTip": "Libary Managemenrt system\\CategoriesForm.cs",
+              "ViewState": "AgIAAH4AAAAAAAAAAEBdwJUAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-22T11:17:19.304Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "FinePaymentsForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\FinePaymentsForm.Designer.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\FinePaymentsForm.Designer.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\FinePaymentsForm.Designer.cs",
+              "RelativeToolTip": "Libary Managemenrt system\\FinePaymentsForm.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-22T10:40:47.053Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "LoginForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\LoginForm.Designer.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\LoginForm.Designer.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\LoginForm.Designer.cs",
+              "RelativeToolTip": "Libary Managemenrt system\\LoginForm.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-22T06:18:09.7Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\Program.cs",
+              "RelativeDocumentMoniker": "Libary Managemenrt system\\Program.cs",
+              "ToolTip": "C:\\Users\\madhav\\OneDrive\\Desktop\\New folder (2)\\Libary Managemenrt system\\Libary Managemenrt system\\Program.cs",
+              "RelativeToolTip": "Libary Managemenrt system\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-21T17:04:28.458Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
