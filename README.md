@@ -46,14 +46,6 @@ Key design elements:
 - **`_loading` flag** — Prevents auto-population of fields on form load (all forms start empty)
 - **`_isNew` / `_editingId` / `_isAdding`** — State management pattern in every CRUD form
 
-## Screenshots
-
-| Login | Dashboard |
-|-------|-----------|
-| ![Login](screenshots/login.png) | ![Dashboard](screenshots/dashboard.png) |
-
-*(Screenshots folder not yet created)*
-
 ## Getting Started
 
 ### Prerequisites
